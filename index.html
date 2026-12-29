@@ -113,6 +113,17 @@ a.cc{text-decoration:none;color:inherit;transition:transform .35s cubic-bezier(.
 a.cc:hover{transform:translateY(-4px)}
 a.cc span{text-decoration:underline;text-underline-offset:4px;overflow-wrap:normal;word-break:normal}
 button.send{cursor:pointer;font:inherit}
+button.send{position:relative;display:inline-grid;place-items:center;transition:transform .15s,opacity .3s,box-shadow .3s}
+button.send>span{grid-area:1/1;display:inline-flex;align-items:center;gap:10px;transition:opacity .2s}
+button.send .sg{opacity:0}
+button.send:active{transform:scale(.97)}
+.form:valid button.send:focus{cursor:progress;animation:sendpulse 1.4s ease-in-out infinite}
+.form:valid button.send:focus .sl{opacity:0}
+.form:valid button.send:focus .sg{opacity:1}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sendpulse{50%{opacity:.75}}
+@media(prefers-reduced-motion:reduce){.form:valid button.send:focus{animation:none;opacity:.8}.spin{animation-duration:2.4s}}
 .form input:user-invalid,.form textarea:user-invalid{outline:2px solid #e8a0a0;outline-offset:2px}
 .form .req{color:#e8c39e}
 .fnote{font-size:14px;opacity:.75}
@@ -372,7 +383,7 @@ button.send{cursor:pointer;font:inherit}
   <div class="row2"><label>Project type<select id="a-type" name="Project type"><option>Film or television</option><option>Theater</option><option>Commercial</option><option>Voiceover or audiobook</option><option>The Melanated Archives</option><option>Something else</option></select></label>
   <label>Best time to call<select id="a-time" name="Best time to call"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></label></div>
   <label><span class="lt">Message <span class="req">*</span></span><textarea id="a-msg" name="Message" rows="4" required></textarea></label>
-  <button type="submit" class="btn send">Request a callback</button>
+  <button type="submit" class="btn send" tabindex="0"><span class="sl">Request a callback</span><span class="sg" aria-hidden="true"><i class="spin"></i>Sending to Kendra…</span></button>
   <p class="fnote">Fields marked * are needed. Your request goes straight to Kendra's inbox.</p>
  </form>
 </div>

@@ -7,3 +7,5 @@ One-page portfolio site for Kendra Holloway (Premiere design). Plain HTML and CS
 - `assets/`: photos, book covers, logos and reel stills
 
 The callback form posts to FormSubmit, which emails each request to Kendra. If the repository or its address changes, update the `_next` value in the form to the new address of `thanks.html`.
+
+After the repository is transferred to Kendra, the site moves to `https://kendraholloway.github.io/<repo-name>/`. Change `_next` in `index.html` to `https://kendraholloway.github.io/<repo-name>/thanks.html` (a full address; FormSubmit ignores relative paths). The form also sends `_captcha=false`, so visitors go straight to the thank-you page with no extra check step; the hidden `_honey` field still filters bots.

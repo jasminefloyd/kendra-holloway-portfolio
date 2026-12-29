@@ -113,6 +113,8 @@ a.cc{text-decoration:none;color:inherit;transition:transform .35s cubic-bezier(.
 a.cc:hover{transform:translateY(-4px)}
 a.cc span{text-decoration:underline;text-underline-offset:4px;overflow-wrap:normal;word-break:normal}
 button.send{cursor:pointer;font:inherit}
+.form input:user-invalid,.form textarea:user-invalid{outline:2px solid #e8a0a0;outline-offset:2px}
+.form .req{color:#e8c39e}
 .fnote{font-size:14px;opacity:.75}
 
 /* ===== A · Premiere: dark cinematic ===== */
@@ -259,6 +261,7 @@ button.send{cursor:pointer;font:inherit}
 .va .cc i{background:var(--wine);color:var(--blush)}
 .va .form input,.va .form select,.va .form textarea{border-color:rgba(240,201,166,.3);background:rgba(18,10,13,.4)}
 .va .form select{background:#1d0c12}
+.va .form select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%23f0c9a6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 20px center;background-size:14px 9px;padding-right:52px;text-overflow:ellipsis;cursor:pointer}
 .va .sentnote{background:rgba(240,201,166,.12);color:var(--blush)}
 .va .foot{display:grid;justify-items:center;gap:10px;padding:56px 16px 40px;background:#0b0708;font-family:"Bodoni Moda",serif;font-size:24px;font-style:italic}
 .va .foot .tiny{font:14px Manrope,sans-serif;color:var(--mute)}
@@ -357,15 +360,15 @@ button.send{cursor:pointer;font:inherit}
   <input type="hidden" name="_next" value="https://jasminefloyd.github.io/kendra-holloway-portfolio/thanks.html">
   <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   
-  <div class="row2"><label>First name<input id="a-first" name="First name" autocomplete="given-name" required></label>
-  <label>Last name<input id="a-last" name="Last name" autocomplete="family-name" required></label></div>
-  <div class="row2"><label>Email<input id="a-email" name="email" type="email" autocomplete="email" required></label>
+  <div class="row2"><label>First name <span class="req">*</span><input id="a-first" name="First name" autocomplete="given-name" required></label>
+  <label>Last name<input id="a-last" name="Last name" autocomplete="family-name"></label></div>
+  <div class="row2"><label>Email <span class="req">*</span><input id="a-email" name="email" type="email" autocomplete="email" required></label>
   <label>Phone for the callback<input id="a-phone" name="Phone" type="tel" autocomplete="tel"></label></div>
   <div class="row2"><label>Project type<select id="a-type" name="Project type"><option>Film or television</option><option>Theater</option><option>Commercial</option><option>Voiceover or audiobook</option><option>The Melanated Archives</option><option>Something else</option></select></label>
   <label>Best time to call<select id="a-time" name="Best time to call"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></label></div>
-  <label>Message<textarea id="a-msg" name="Message" rows="4" required></textarea></label>
+  <label>Message <span class="req">*</span><textarea id="a-msg" name="Message" rows="4" required></textarea></label>
   <button type="submit" class="btn send">Request a callback</button>
-  <p class="fnote">Your request goes straight to Kendra's inbox.</p>
+  <p class="fnote">Fields marked * are needed. Your request goes straight to Kendra's inbox.</p>
  </form>
 </div>
 </section>
